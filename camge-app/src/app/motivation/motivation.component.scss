@@ -1,0 +1,59 @@
+$bg-image-path: '/../assets/images/header_img.png';
+
+.motivation_container {
+    //background-size: cover;
+    //background-size: 100%;
+    //background-position: center;
+    //background-repeat: repeat;
+    //background-image: url($bg-image-path);
+    background-color: #92ABA7;
+    //height: 850px;
+    box-shadow: 0 8px 20px 0 rgba(0, 0, 0, .15);
+    -o-box-shadow: 0 8px 20px 0 rgba(0, 0, 0, .15);
+    -ms-box-shadow: 0 8px 20px 0 rgba(0, 0, 0, .15);
+    -moz-box-shadow: 0 8px 20px 0 rgba(0, 0, 0, .15);
+    -webkit-box-shadow: 0 8px 20px 0 rgba(0, 0, 0, .15);
+    border-radius: 0px;
+    -o-border-radius: 0px;
+    -ms-border-radius: 0px;
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    margin: 0px 0 0px;
+    font-family: montserrat, sans-serif;
+    position: relative;
+    padding: 5%;
+    //display: flex;
+    //display: -webkit-flex
+    font-size: 17px;
+    //line-height: 55px;
+    //padding-right: 3%;
+    color: black;
+    font-family: "ivymode","Times New Roman",serif;
+    //font-weight: bold;
+    //text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-align: justify;
+  }
+
+  a {
+    color: black;
+  }
+
+  .phrase_three {
+ //   width: 100%;
+    float: center;
+    text-align: justify;
+
+    //margin-top: 550px;
+    //margin: 1rem; /* Sets margin to 16px (1 * 16px) */
+  //  margin-top: 45rem;
+  //  margin-bottom: 0px;
+    //font-size: 1.8rem; /* Sets font-size to 24px (1.5 * 16px) */
+    font-weight: bold;
+    //color: white;
+   // color: #CAC7C2;
+   // white-space: nowrap;
+   width: 100%;
+   
+}
+

@@ -1,0 +1,71 @@
+<div class="page-content" >
+    <div class="wizard-v10-content">
+      <div class="wizard-form">
+      <div class="wizard-header">
+        <h3>{{ 'title34' | translate }}</h3>
+        <div style="display: inline;" class="alert2">{{ 'title35' | translate }}</div> 
+        
+      </div>
+          <form [formGroup]="form" (ngSubmit)="onSubmit()"  >
+    
+              <div class="form-group" >
+
+                  <div style="display: inline;" *ngIf="form.controls['wq17'].value==''" class="alert">{{ 'title36' | translate }}</div>   
+                  <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq17">
+                        <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq17_a' | translate }}</mat-radio-button>
+                        <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq17_b' | translate }}</mat-radio-button>
+                        <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq17_c' | translate }}</mat-radio-button>
+                        <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq17_d' | translate }}</mat-radio-button>
+                  </mat-radio-group>
+                  <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                    <tr>
+                        <td><button mat-button color="primary" type="submit" [disabled]="!form.valid" class="btn-primary" >{{ 'title37' | translate }}<mat-icon>send</mat-icon></button></td>
+                    </tr>
+                  </table>
+              </div>
+
+                <div *ngIf="showPopularSanguine" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPopularSanguine_h' | translate }}</h1>
+                        <p>{{ 'showPopularSanguine_p1' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p2' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p3' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p4' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p5' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p6' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p7' | translate }}</p>
+                </div>
+
+                <div *ngIf="showPowerfulCholeric" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPowerfulCholeric_h' | translate }}</h1>
+                        <p>{{ 'showPowerfulCholeric_p1' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p2' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p3' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p4' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p5' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p6' | translate }}</p>
+                </div>
+                
+                <div *ngIf="showPerfectMelancholy" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPerfectMelancholy_h' | translate }}</h1>
+                        <p>{{ 'showPerfectMelancholy_p1' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p2' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p3' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p4' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p5' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p6' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p7' | translate }}</p>
+                </div>
+                
+                <div *ngIf="showPeacefulPhlegmatic" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPeacefulPhlegmatic_h' | translate }}</h1>    
+                        <p>{{ 'showPeacefulPhlegmatic_p1' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p2' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p3' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p4' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p5' | translate }}</p>
+                </div>
+
+            </form> 
+      </div>
+    </div>
+    </div>

@@ -1,0 +1,31 @@
+<div class="motivation_container">
+    <br>
+    <p>
+        Con el nuevo auge de ChatGPT, hemos buscado los 5 principales intereses del ser humano y hemos descubierto que las relaciones personales y la interacción social son importantes. Como seres humanos, somos sociables por naturaleza y disfrutamos de establecer relaciones, compartir tiempo con nuestros seres queridos y participar en actividades sociales. Es importante para nosotros esforzarnos por nuestro crecimiento personal y como seres pensantes, nos gusta aprender cada día. Tenemos una curiosidad natural y un deseo constante de descubrir cosas nuevas, incluyendo la adquisición de nuevas habilidades. También es importante cuidar nuestra salud física y mental, expresarnos de forma creativa y artística, encontrar momentos de diversión y recreación.
+    </p>
+    <p>
+        Esta prueba te proporcionará información sobre tu personalidad basada en los 4 temperamentos o tipos de personalidad que Hipócrates identificó hace 400 años (optimista, colérico, melancólico y calmado).
+    </p>
+    <p>
+        Contratar o contactar a un profesional de la salud requiere tiempo, dinero, desplazamiento y disponibilidad del especialista. Con esta prueba, ofrecemos una respuesta inmediata que te animará a profundizar en tu conocimiento personal.
+    </p>
+    <p>
+        Te invitamos a explorar otras pruebas de personalidad que te ayudarán a tomar conciencia de tus fortalezas, debilidades y preferencias, como las siguientes:
+    </p>
+    <ul>
+        <li><a href="https://www.camge.org/" target=”_blank” >https://www.camge.org</a></li>
+        <li><a href="https://www.123test.com/" target=”_blank” >https://www.123test.com/</a></li>
+        <!-- li><a href="https://www.16personalities.com" target=”_blank” >https://www.16personalities.com</a></li -->
+        <li><a href="https://www.truity.com/" target=”_blank” >https://www.truity.com/</a></li>
+        <li><a href="https://mypersonality.net/" target=”_blank” >https://mypersonality.net/</a></li>
+    </ul>
+    <p>
+        Nuestro objetivo es proporcionarte una herramienta que forme tu comprensión de lo que el universo te ha concedido para mejorar tu vida diaria. Esta prueba es útil para aquellos que desean estar seguros de quiénes son, ya que los ayuda a comprenderse y conocer sus fortalezas y debilidades.
+    </p>
+    <p>
+        La prueba no tiene respuestas correctas o incorrectas, ni tiene la intención de encasillarte en una categoría específica. Nuestro propósito es ayudarte a conocerte mejor para que puedas disfrutar plenamente de tus relaciones con seres queridos, crecer constantemente, adquirir nuevas habilidades, expresarte con confianza y divertirte al máximo.
+    </p>
+    <br>
+    <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="phrase_three" mat-button routerLink="../question"><b>Experimenta Camge</b></a>
+    <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="phrase_three" mat-button routerLink="../myAccount"><b>Experimenta Camge</b></a>
+</div>

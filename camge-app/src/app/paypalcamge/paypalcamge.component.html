@@ -1,0 +1,24 @@
+<div class="container">
+    <h1>{{ 'title41' | translate }}</h1>
+    <p>{{ 'title42' | translate }} {{ awarePersonSession.email }} {{ 'title43' | translate }} <b>CAD$5.90</b>{{ 'title44' | translate }}</p>
+    <p>{{ 'title45' | translate }} {{ date | date:'yyyy-MMM-dd' }}.</p> 
+    <p>{{ 'title46' | translate }}</p>
+    <div class="payment-info">
+        <h2>{{ 'title47' | translate }}</h2>
+        <p>{{ 'title48' | translate }}</p>
+        <p>{{ 'title49' | translate }}<b>CAD$5.90</b></p>
+        <p>{{ 'title50' | translate }}</p>
+        <p>{{ 'title51' | translate }}: {{ date | date:'yyyy-MMM-dd' }}</p>
+        <button mat-raised-button (click)="checkPay()" >{{ 'title52' | translate }}</button>
+        <!-- button mat-raised-button (click)="callEPayCo()" >Pagar ePayco</button -->
+        <!--button (click)="pay()">Pagar con ePayco</button -->
+    </div>
+    <div id="alerts" ></div>
+    <div id="loading" class="spinner-container ms-div-center">
+    <div class="spinner"></div>
+    <div id="paypal-buttons"></div>
+    <!--div id="ePayco-buttons"></div-->
+    
+</div>
+
+

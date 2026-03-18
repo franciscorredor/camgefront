@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+
+$bg-image-path: '/../assets/images/home_img.jpg';
+
+html, body { height: 100%; }
+body { 
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif; 
+    margin-top: 0px;
+    //background-color: #BECFFD;
+    background-size: 0%; // auto;  cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url($bg-image-path);
+}

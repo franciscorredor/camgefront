@@ -1,0 +1,74 @@
+<!--
+
+<b>Resultado del contador y respuesta de personality</b>
+
+<p>{{contador.a}}</p>
+<p>{{contador.b}}</p>
+<p>{{contador.c}}</p>
+<p>{{contador.d}}</p>
+<p>{{contador.e}}</p>
+<p>{{contador.f}}</p>
+<p>{{contador.g}}</p>
+<p>{{contador.h}}</p>
+
+
+-->
+
+<div class="page-content" >
+    <div class="wizard-v10-content">
+      <div class="wizard-form">
+        <form [formGroup]="formResponse" (ngSubmit)="onSubmit()">
+
+                <div *ngIf="showPopularSanguine" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPopularSanguine_h' | translate }}</h1>
+                        <p>{{ 'showPopularSanguine_p1' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p2' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p3' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p4' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p5' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p6' | translate }}</p>
+                        <p>{{ 'showPopularSanguine_p7' | translate }}</p>
+                    <mat-slide-toggle (click)="deseaEntrenamiento()" [formControl]="answerControlPopularSanguine" color="primary">{{ 'title67' | translate }}</mat-slide-toggle><a mat-button routerLink="../"><mat-icon>home</mat-icon></a>
+                </div>
+                
+                <div *ngIf="showPowerfulCholeric" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPowerfulCholeric_h' | translate }}</h1>
+                        <p>{{ 'showPowerfulCholeric_p1' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p2' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p3' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p4' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p5' | translate }}</p>
+                        <p>{{ 'showPowerfulCholeric_p6' | translate }}</p>
+                    <mat-slide-toggle (click)="deseaEntrenamiento()" [formControl]="answerControlPowerfulCholeric" color="primary">{{ 'title67' | translate }}</mat-slide-toggle><a mat-button routerLink="../"><mat-icon>home</mat-icon></a>
+                </div>
+                
+                <div *ngIf="showPerfectMelancholy" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPerfectMelancholy_h' | translate }}</h1>
+                        <p>{{ 'showPerfectMelancholy_p1' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p2' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p3' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p4' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p5' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p6' | translate }}</p>
+                        <p>{{ 'showPerfectMelancholy_p7' | translate }}</p>
+                    <mat-slide-toggle (click)="deseaEntrenamiento()" [formControl]="answerControlPerfectMelancholy" color="primary">{{ 'title67' | translate }}</mat-slide-toggle><a mat-button routerLink="../"><mat-icon>home</mat-icon></a>
+                </div>
+                
+                <div *ngIf="showPeacefulPhlegmatic" class="resultPersonalityPlus" >
+                    <h1>{{ 'showPeacefulPhlegmatic_h' | translate }}</h1>
+                        <p>{{ 'showPeacefulPhlegmatic_p1' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p2' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p3' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p4' | translate }}</p>
+                        <p>{{ 'showPeacefulPhlegmatic_p5' | translate }}</p>
+                    <mat-slide-toggle (click)="deseaEntrenamiento()" [formControl]="answerControlPeacefulPhlegmatic" color="primary">{{ 'title67' | translate }}</mat-slide-toggle><a mat-button routerLink="../"><mat-icon>home</mat-icon></a>
+                </div>
+        
+        </form>
+        
+
+
+      </div>
+    </div>
+</div>
+

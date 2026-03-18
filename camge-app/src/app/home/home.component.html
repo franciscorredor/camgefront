@@ -1,0 +1,35 @@
+<div [ngSwitch]="pageIndex">
+    <div class="framehead" *ngSwitchCase="'mobile'">
+        <div class="card-container">
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="card" mat-button routerLink="signIn"><b>{{ 'title1' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="card" mat-button routerLink="myAccount"><b>{{ 'title1' | translate }}</b></a>
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="card" mat-button routerLink="signIn"><b>{{ 'title2' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="card" mat-button routerLink="myAccount"><b>{{ 'title2' | translate }}</b></a>
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="card" mat-button routerLink="signIn"><b>{{ 'title3' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="card" mat-button routerLink="myAccount"><b>{{ 'title3' | translate }}</b></a>
+            <iframe [src]="srcUrl" width="560" height="315" frameborder="0" title="{{ 'title4' | translate }}"  ></iframe>
+        </div>
+        <div>
+            <div>
+                
+            </div>
+        </div>        
+    </div>
+
+    <div *ngSwitchCase="'default'">
+        <div class="home_container">
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="phrase_one" mat-button routerLink="signIn"><b>{{ 'title1' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="phrase_one" mat-button routerLink="myAccount"><b>{{ 'title1' | translate }}</b></a>
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="phrase_three" mat-button routerLink="signIn"><b>{{ 'title2' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="phrase_three" mat-button routerLink="myAccount"><b>{{ 'title2' | translate }}</b></a>
+            <a *ngIf="awarePersonSession != null && awarePersonSession.id != '' " class="phrase_two" mat-button routerLink="signIn"><b>{{ 'title3' | translate }}</b></a>
+            <a *ngIf="awarePersonSession == null || awarePersonSession.id === '' " class="phrase_two" mat-button routerLink="myAccount"><b>{{ 'title3' | translate }}</b></a>
+            <iframe [src]="srcUrl" width="560" height="315" frameborder="0" title="{{ 'title4' | translate }}"  ></iframe>
+        </div>
+        
+    </div>
+</div>
+
+
+
+

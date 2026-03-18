@@ -1,0 +1,41 @@
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #92ABA7; 
+    border-radius: 10px;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+h1 {
+    text-align: center;
+    background-color: #92ABA7; 
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    background-color: #92ABA7; 
+    color: white;
+}
+
+p {
+    margin-bottom: 20px;
+}
+
+.payment-info {
+    border: 1px solid #cccccc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.payment-info h2 {
+    margin-top: 0;
+}
+
+.payment-info p {
+    margin-bottom: 10px;
+}

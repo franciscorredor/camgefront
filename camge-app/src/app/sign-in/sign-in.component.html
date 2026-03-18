@@ -1,0 +1,118 @@
+<div class="page-content">
+
+    <div *ngIf="awarePersonSession == null || awarePersonSession.id === ''">
+        <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="_email">Correo:</label>
+                <input type="email" formControlName="_email" placeholder="Correo electrónico" id="_email"
+                    (click)="cleanMessage()" required>
+                <br>&nbsp;<br>
+                <div
+                    *ngIf="signInForm.controls['_email'].invalid && (signInForm.controls['_email'].dirty || signInForm.controls['_password'].touched)">
+                    <div style="display: inline;" class="alert"
+                        *ngIf="signInForm.controls['_email'].hasError('required')">{{ 'title18' | translate }}</div>
+                    <br>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="_password">{{ 'title56' | translate }}:</label>
+                <input [type]="passwordType" formControlName="_password" placeholder="{{ 'title56' | translate }}" id="_password"
+                    required>
+                <div
+                    *ngIf="signInForm.controls['_password'].invalid && (signInForm.controls['_password'].dirty || signInForm.controls['_password'].touched)">
+                    <div style="display: inline;" class="alert"
+                        *ngIf="signInForm.controls['_password'].hasError('required')">{{ 'title21' | translate }}
+                    </div>
+                    <br>
+                    <div style="display: inline;" class="alert"
+                        *ngIf="signInForm.controls['_password'].hasError('passwordStrength')">{{ 'title22' | translate }}</div>
+                </div>
+                <br>&nbsp;<br>
+                <mat-slide-toggle [formControl]="showPassword" (click)="togglePasswordType()" color="primary">{{ 'title24' | translate }}</mat-slide-toggle>
+            </div>
+            
+            <div class="button-container">
+                <button mat-button color="primary" type="submit" [disabled]="(!signInForm.valid) || loading"
+                    class="btn-primary">{{ 'title27' | translate }}</button>
+            </div>
+            <div class="button-container" *ngIf="loading">
+                <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+            </div>
+
+            <div>
+                <div style="display: inline;" class="alert">{{ errorMessage }}</div>
+            </div>
+            <br>&nbsp;<br>            
+
+            
+
+            <div class="button-container">
+                <p>{{ 'title58' | translate }}</p>
+                <a mat-button routerLink="../myAccount" class="btn-primary" >{{ 'title59' | translate }}</a>
+            </div>
+
+            
+            
+
+        </form>
+    </div>
+
+    <div *ngIf="awarePersonSession != null && awarePersonSession.id != '' ">
+        <div class="form-group">
+            <br>&nbsp;<br>
+            <div *ngIf="isServicePayed()" class="text1-container">
+                {{ 'title60' | translate }}; {{ awarePersonSession.email }} <a class="phrase_three" mat-button
+                    routerLink="../question">{{ 'title62' | translate }}</a> {{ 'title63' | translate }}
+            </div>
+            <div *ngIf="!isServicePayed()" class="text1-container">
+                {{ 'title60' | translate }}, {{ awarePersonSession.email }}! {{ 'title61' | translate }}
+                <br/>&nbsp;
+                <button mat-button color="primary" type="button" (click)="demoVersion()" class="btn-primary">{{ 'title64' | translate }}</button>
+                <button mat-button color="primary" type="button" (click)="payVersion()" class="btn-primary">{{ 'title65' | translate }}</button>
+            </div>
+
+            <div>
+                <br/>
+                <table class="custom-table">
+                    <thead *ngIf="isServicePayed()">
+                        <tr>
+                            <th>ID</th>
+                            <th>{{ 'title51' | translate }}</th>
+                            <th>{{ 'title66' | translate }}</th>
+                            <th>&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="isServicePayed()" >
+                        <tr *ngFor="let item of awarePersonSession.answers; let i = index ">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ item.createDate | date:'yyyy-MM-dd' }}</td>
+                            <td><em  (click)="openDialog( getResultPersonalityPlus(item.a, item.b, item.c, item.d, item.e, item.f, item.g,item.h) )" >
+                                {{ getResultPersonalityPlus(item.a, item.b, item.c, item.d, item.e, item.f, item.g, item.h) }}</em></td>
+                            <td><mat-icon (click)="openDialog(getResultPersonalityPlus(item.a, item.b, item.c, item.d, item.e, item.f, item.g,item.h))" 
+                                aria-hidden="false" aria-label="ver" svgIcon="eye"></mat-icon></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br/>
+            </div>
+
+
+            <!-- div *ngFor="let item of awarePersonSession.answers; let i = index " -->
+            <!-- p>{{ i + 1 }} {{ item.idQ.substring(0,4) }} {{ item.createDate | date:'yyyy-MM-dd' }}</p -->
+            <!-- p>{{ i + 1 }} {{ item.createDate | date:'yyyy-MM-dd' }}</p -->
+            <!-- /div -->
+
+
+            <div class="button-container">
+                <button mat-button color="primary" type="button" (click)="closeSession()" class="btn-primary">{{ 'title9' | translate }}</button>
+            </div>
+
+
+        </div>
+    </div>
+
+
+
+
+</div>

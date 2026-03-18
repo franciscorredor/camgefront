@@ -1,0 +1,22 @@
+<div class="card-container">
+    <div class="container">
+        <div class="logo">
+            <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Camge</h1>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a mat-button routerLink="."><mat-icon>home</mat-icon></a></li>
+                <li *ngIf="awarePersonSession != null && awarePersonSession.id != '' " ><a mat-button routerLink="signIn">{{ 'title6' | translate }}</a></li>
+                <li *ngIf="!(awarePersonSession != null && awarePersonSession.id != '')"><a mat-button routerLink="aboutus">{{ 'title7' | translate }}</a></li>
+                <li *ngIf="awarePersonSession != null && awarePersonSession.id != '' &&  awarePersonSession.payPalIsDone"><a mat-button (click)="redirectToMyAccount()"  >{{ 'title8' | translate }}</a></li>
+                <li *ngIf="awarePersonSession != null && awarePersonSession.id != '' &&  !awarePersonSession.payPalIsDone" ><a mat-button (click)="closeSession()"  >{{ 'title9' | translate }}</a></li>
+                <li *ngIf="!(awarePersonSession != null && awarePersonSession.id != '')"><a mat-button routerLink="contactus">{{ 'title10' | translate }}</a></li>
+                <li ><a mat-button routerLink="aiQuestion">{{ 'title74' | translate }}</a></li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+

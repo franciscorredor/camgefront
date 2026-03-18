@@ -1,0 +1,162 @@
+$bg-image-path: '/../assets/images/header_img.png';
+$bg-image-camge-logo: '/../assets/images/logocamge.png';
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .card {
+    all: unset;
+    border-radius: 4px;
+    border: 1px solid #eee;
+    background-color: #fafafa;
+    height: 40px;
+    width: 200px;
+    margin: 0 8px 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+    line-height: 24px;
+  }
+
+
+  .card-container .card:not(.highlight-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+  }
+
+
+
+  /* Responsive Styles */
+  @media screen and (max-width: 767px) {
+    .card-container > *:not(.circle-link) ,
+    .terminal {
+      width: 100%;
+    }
+
+    .card:not(.highlight-card) {
+      height: 16px;
+      margin: 8px 0;
+    }
+
+    .card.highlight-card span {
+      margin-left: 72px;
+    }
+
+
+  }
+  
+
+.header_container {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* background-color: red; */
+    background-image: url($bg-image-path);
+    height: 90px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+.nevbar {
+    width: 100%;
+    background-image: url($bg-image-path);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+    //padding: 20px 0;
+}
+
+.container {
+    width: 1500px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0px 0px 15px -5px #000;
+    margin-top: 40px;
+}
+/*
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0px 0px 15px -5px #000;
+    margin-top: 40px;
+}
+
+@media screen and (min-width: 480px) {
+    .container {
+        padding: 20px 30px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .container {
+        max-width: 750px;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .container {
+        max-width: 970px;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .container {
+        max-width: 1170px;
+    }
+}
+*/
+
+
+.logo {
+    width: 20%;
+    float: left;
+    background-image: url($bg-image-camge-logo);
+    background-size: 10%;
+    background-position: left;
+    background-repeat: no-repeat;
+}
+.logo li {
+    list-style-type: none;
+}
+.menu {
+    width: 70%;
+    float: left;
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+.menu ul li{
+    display: inline;
+    list-style-type: none;
+}
+
+.logo h1 {
+    font-family: 'Montserrat', sans-serif;
+    //text-transform: uppercase;
+    font-size: 29px;
+}  
+.menu ul li a {
+    text-decoration: none;
+    color: #000000;
+    font-family: 'Montserrat';
+    margin-right: 30px;
+    font-size: 16px;
+}
+

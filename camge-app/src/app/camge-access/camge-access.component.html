@@ -1,0 +1,85 @@
+<div class="container">
+<div class="text-container">
+    <div class="description">
+        <iframe [src]="srcUrl" width="560" height="315" frameborder="0" title="{{ 'title14' | translate }}"  ></iframe>
+        <p>{{ 'title14' | translate }}</p>
+        <p>{{ 'title15' | translate }}</p>
+        <p>{{ 'title16' | translate }}</p>
+        <p class="times">{{ 'title17' | translate }}</p>
+    </div>
+</div>
+<div class="page-content">
+            <div class="form-container">
+                <form [formGroup]="passwordForm" (ngSubmit)="onSubmit()">
+
+                    <div class="form-group-1">
+                        <label for="_email">{{ 'title38' | translate }}</label>
+                        <input type="email" formControlName="_email" placeholder="{{ 'title31' | translate }}" id="_email"
+                            (click)="cleanMessage()" required>
+                        <br>&nbsp;<br>
+                        <input type="email" formControlName="_email2" placeholder="Confirmación correo electrónico"
+                            id="_email2" required>
+
+
+
+                        <div
+                            *ngIf="passwordForm.controls['_email'].invalid && (passwordForm.controls['_email'].dirty || passwordForm.controls['_email'].touched)">
+                            <div style="display: inline;" class="alert"
+                                *ngIf="passwordForm.controls['_email'].hasError('required')">{{ 'title18' | translate }}
+                            </div>
+                            <br>
+                            <div style="display: inline;" class="alert"
+                                *ngIf="passwordForm.controls['_email'].hasError('emailSrength')">{{ 'title19' | translate }}</div>
+                        </div>
+                        <div *ngIf="(passwordForm.controls['_email'].value != passwordForm.controls['_email2'].value)">
+                            <div style="display: inline;" class="alert">{{ 'title20' | translate }}</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="_password">{{ 'title56' | translate }}:</label>
+                        <input [type]="passwordType" formControlName="_password" placeholder="{{ 'title56' | translate }}" id="_password"
+                            required>
+                        <br>&nbsp;<br>
+                        <input [type]="passwordType" formControlName="_password2" placeholder="{{ 'title57' | translate }}"
+                            id="_password2" required>
+                        <div
+                            *ngIf="passwordForm.controls['_password'].invalid && (passwordForm.controls['_password'].dirty || passwordForm.controls['_password'].touched)">
+                            <div style="display: inline;" class="alert"
+                                *ngIf="passwordForm.controls['_password'].hasError('required')">{{ 'title21' | translate }}
+                            </div>
+                            <br>
+                            <div style="display: inline;" class="alert"
+                                *ngIf="passwordForm.controls['_password'].hasError('passwordStrength')">{{ 'title22' | translate }}</div>
+                        </div>
+                        <div
+                            *ngIf="(passwordForm.controls['_password'].value != passwordForm.controls['_password2'].value)">
+                            <div style="display: inline;" class="alert">{{ 'title23' | translate }}</div>
+                        </div>
+                        <br>&nbsp;<br>
+                        <mat-slide-toggle [formControl]="showPassword" (click)="togglePasswordType()"
+                            color="primary">{{ 'title24' | translate }}</mat-slide-toggle>
+                    </div>
+                    <div class="button-container">
+                        <button mat-button color="primary" type="submit"
+                            [disabled]="(!passwordForm.valid) 
+                                                                 || (passwordForm.controls['_password'].value != passwordForm.controls['_password2'].value)
+                                                                 || (passwordForm.controls['_email'].value != passwordForm.controls['_email2'].value)
+                                                                 || loading"
+                            class="btn-primary">{{ 'title25' | translate }}</button>
+                    </div>
+                    <div class="button-container" *ngIf="loading">
+                        <mat-spinner></mat-spinner>
+                    </div>
+                    <br>&nbsp;<br>
+                    <div>
+                        <div style="display: inline;" class="alert">{{ errorMessage }}</div>
+                    </div>
+                    <div class="button-container">
+                        <p>{{ 'title26' | translate }}</p>
+                        <a mat-button routerLink="../signIn" class="btn-primary">{{ 'title27' | translate }}</a>
+                    </div>
+                </form>
+            </div>
+</div>
+</div>

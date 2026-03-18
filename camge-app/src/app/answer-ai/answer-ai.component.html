@@ -1,0 +1,35 @@
+<div class="page-content" >
+    <div class="wizard-v10-content">
+      <div class="wizard-form">
+        <div *ngIf="loading" class="resultPersonalityPlus"  >
+            <table>
+                <tr>
+                    <td align="center">
+                        <app-global-loading-indicator></app-global-loading-indicator>
+                    </td>
+                </tr>
+            </table>   
+            
+        </div>
+            <div *ngIf="!loading" class="resultPersonalityPlus" >
+                <table>
+                    <tr>
+                        <td>
+                            <label>{{ surveyQuestionsTO.finalAnswer }}</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center">
+                            <a mat-button routerLink="/aiQuestion">AI Questions</a>
+                        </td>
+                    </tr>
+                </table>                
+            </div>
+      </div>
+    </div>
+</div>
+
+
+
+
+

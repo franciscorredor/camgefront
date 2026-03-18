@@ -1,0 +1,17 @@
+<div class="container">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+    <h1>{{ 'title28' | translate }}</h1>
+    <input type="text" formControlName="name" placeholder="{{ 'title30' | translate }}" id="name">
+    <input type="email" formControlName="email" placeholder="{{ 'title31' | translate }}" id="email">
+    <div *ngIf="contactForm.controls['email'].invalid && (contactForm.controls['email'].dirty || contactForm.controls['email'].touched)">
+        <div style="display: inline;" class="alert" *ngIf="contactForm.controls['email'].hasError('emailSrength')">{{ 'title19' | translate }}</div>
+    </div>
+    <textarea formControlName="message" placeholder="{{ 'title32' | translate }}" id="message"></textarea>
+    <br/>
+    <button mat-button color="primary" type="submit" [disabled]="!contactForm.valid"
+            class="btn-primary">{{ 'title29' | translate }}</button>
+    <div style="display: inline;" class="message" >{{ message }}</div>
+    </form>
+    
+
+</div>

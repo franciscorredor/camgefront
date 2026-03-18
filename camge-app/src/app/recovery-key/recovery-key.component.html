@@ -1,0 +1,38 @@
+<div class="page-content">
+
+
+    <div class="form-container">
+        <form [formGroup]="passwordForm" (ngSubmit)="onSubmit()">
+
+
+            <div class="form-group-1">
+                <label for="_password">Contraseña:</label>
+                <input type="password" formControlName="_password" placeholder="Contraseña" id="_password" required>
+                <div
+                    *ngIf="passwordForm.controls['_password'].invalid && (passwordForm.controls['_password'].dirty || passwordForm.controls['_password'].touched)">
+                    <div style="display: inline;" class="alert"
+                        *ngIf="passwordForm.controls['_password'].hasError('required')">Contraseña es requerida.
+                    </div>
+                    <br>
+                    <div style="display: inline;" class="alert"
+                        *ngIf="passwordForm.controls['_password'].hasError('passwordStrength')">Debe contener al
+                        menos 4 caracteres con número y letra en minúscula.</div>
+                </div>
+
+
+            </div>
+
+
+            <div class="button-container">
+                <button mat-button color="primary" type="submit" [disabled]="(!passwordForm.valid)"
+                    class="btn-primary">Cambiar contraseña</button>
+            </div>
+            <br>&nbsp;<br>
+            <div>
+                <div style="display: inline;" class="alert">{{ errorMessage }}</div>
+            </div>
+
+        </form>
+    </div>
+
+</div>

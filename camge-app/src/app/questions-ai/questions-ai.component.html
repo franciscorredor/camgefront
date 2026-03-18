@@ -1,0 +1,25 @@
+<div class="page-content" >
+  <div class="wizard-v10-content">
+      <div class="resultPersonalityPlus">
+        <div *ngIf="loading" class="global-loading"  >
+            <app-global-loading-indicator></app-global-loading-indicator>
+        </div>
+        <form [formGroup]="form" >
+        <div class="form-group" *ngFor="let question of surveyQuestionsTO.questions; let i = index">
+                
+          <!-- The question -->
+          <p><label for="question{{ i }}">{{ i+1 }}. {{ question.question }}</label></p>
+          <mat-radio-group [(ngModel)]="question.answer" color="primary" class="pp-radio-group" formControlName="sq1"  [id]="'sq' + i" >
+            <mat-radio-button class="pp-radio-button" value="Yes" >{{ 'title72' | translate }}</mat-radio-button>
+            <mat-radio-button class="pp-radio-button" value="No" >{{ 'title73' | translate }}</mat-radio-button>
+          </mat-radio-group>
+          <!-- The boolean answer field -->
+          
+          <!-- Submit button -->
+        </div>        
+        
+          <button mat-button class="btn-primary" *ngIf="!loading" (click)="printQuestions()" >{{ 'title71' | translate }}</button>
+        </form>
+      </div>
+  </div>
+</div>

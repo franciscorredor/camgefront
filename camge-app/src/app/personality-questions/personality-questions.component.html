@@ -1,0 +1,813 @@
+<div class="page-content" >
+  <div class="wizard-v10-content">
+    <div class="wizard-form">
+    <div class="wizard-header">
+      <h3>{{ 'title34' | translate }}</h3>
+    </div>
+
+    <div *ngIf="!checklimit()">
+      <div class="form-group" >
+            <b>{{ 'title53' | translate }}</b>
+      </div>
+    </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()"  *ngIf="checklimit()" >
+          <div [ngSwitch]="pageIndex">
+            <!-- h2>Fortalezas</h2 -->
+            <div class="form-group" *ngSwitchCase="'one'">
+              
+              <label style="display: inline;" ><b>1/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq1'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group color="primary" class="pp-radio-group" formControlName="sq1" >
+                      <mat-radio-button class="pp-radio-button" value="a" >{{ 'sq1_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button" value="b" >{{ 'sq1_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button" value="c" >{{ 'sq1_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button" value="d" >{{ 'sq1_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td>
+                      <button mat-button color="primary" [disabled]="form.controls['sq1'].value==''" (click)="toTwo()"   mat-raised-button class="btn-primary" > >>> </button>
+                    </td>
+                    
+                  </tr>
+                </table>
+
+            </div>
+            <div class="form-group" *ngSwitchCase="'two'">
+              <label style="display: inline;"><b>2/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq2'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq2">
+                      <mat-radio-button class="pp-radio-button"  value="a" >{{ 'sq2_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b" >{{ 'sq2_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c" >{{ 'sq2_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d" >{{ 'sq2_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toOne()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThree()" [disabled]="form.controls['sq2'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'three'">
+              <label style="display: inline;"><b>3/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq3'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq3">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq3_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq3_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq3_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq3_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwo()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toFour()" [disabled]="form.controls['sq3'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'four'">
+              <label style="display: inline;"><b>4/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq4'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq4">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq4_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq4_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq4_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq4_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThree()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toFive()" [disabled]="form.controls['sq4'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'five'">
+              <label style="display: inline;"><b>5/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq5'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq5">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq5_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq5_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq5_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq5_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toFour()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toSix()" [disabled]="form.controls['sq5'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'six'">
+              <label style="display: inline;"><b>6/{{totalQuestions}}</b>
+              <div style="display: inline;" *ngIf="form.controls['sq6'].value==''" class="alert">
+                {{ 'title36' | translate }}
+              </div>   
+            </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq6">
+                    <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq6_a' | translate }}</mat-radio-button>
+                    <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq6_b' | translate }}</mat-radio-button>
+                    <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq6_c' | translate }}</mat-radio-button>
+                    <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq6_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toFive()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toSeven()" [disabled]="form.controls['sq6'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+            <div class="form-group" *ngSwitchCase="'seven'">
+              <label style="display: inline;"><b>7/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq7'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq7">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq7_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq7_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq7_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq7_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toSix()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toEight()" [disabled]="form.controls['sq7'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'eight'">
+              <label style="display: inline;"><b>8/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq8'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq8">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq8_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq8_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq8_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq8_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toSeven()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toNine()" [disabled]="form.controls['sq8'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'nine'">
+              <label style="display: inline;"><b>9/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq9'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq9">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq9_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq9_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq9_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq9_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toEight()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTen()" [disabled]="form.controls['sq9'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'ten'">
+              <label style="display: inline;"><b>10/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq10'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq10">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq10_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq10_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq10_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq10_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toNine()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toEleven()" [disabled]="form.controls['sq10'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'eleven'">
+              <label style="display: inline;"><b>11/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq11'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq11">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq11_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq11_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq11_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq11_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwelve()" [disabled]="form.controls['sq11'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'twelve'">
+              <label style="display: inline;"><b>12/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq12'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq12">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq12_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq12_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq12_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq12_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toEleven()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirteen()" [disabled]="form.controls['sq12'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+  
+  
+            <div class="form-group" *ngSwitchCase="'thirteen'">
+              <label style="display: inline;"><b>13/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq13'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq13">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq13_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq13_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq13_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq13_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwelve()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toFourteen()" [disabled]="form.controls['sq13'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'fourteen'">
+              <label style="display: inline;"><b>14/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq14'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq14">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq14_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq14_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq14_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq14_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toFifteen()" [disabled]="form.controls['sq14'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'fifteen'">
+              <label style="display: inline;"><b>15/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq15'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq15">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq15_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq15_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq15_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq15_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toFourteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toSixteen()" [disabled]="form.controls['sq15'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'sixteen'">
+              <label style="display: inline;"><b>16/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq16'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq16">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq16_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq16_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq16_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq16_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toFifteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toSeventeen()" [disabled]="form.controls['sq16'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'seventeen'">
+              <label style="display: inline;"><b>17/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq17'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq17">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq17_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq17_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq17_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq17_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toSixteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toEighteen()" [disabled]="form.controls['sq17'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'eighteen'">
+              <label style="display: inline;"><b>18/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq18'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq18">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq18_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq18_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq18_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq18_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toSeventeen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toNineteen()" [disabled]="form.controls['sq18'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+  
+            <div class="form-group" *ngSwitchCase="'nineteen'">
+              <label style="display: inline;"><b>19/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq19'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq19">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq19_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq19_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq19_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq19_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toEighteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwenty()" [disabled]="form.controls['sq19'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'twenty'">
+              <label style="display: inline;"><b>20/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['sq20'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="sq20">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'sq20_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'sq20_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'sq20_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'sq20_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toNineteen()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyOne()" [disabled]="form.controls['sq20'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            
+            <!-- h2>Debilidades</h2 -->
+            <div class="form-group"  *ngSwitchCase="'twentyone'">
+              <label style="display: inline;"><b>21/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq1'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq1">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq1_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq1_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq1_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq1_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwenty()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyTwo()" [disabled]="form.controls['wq1'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentytwo'">
+              <label style="display: inline;"><b>22/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq2'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq2">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq2_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq2_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq2_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq2_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyOne()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyThree()" [disabled]="form.controls['wq2'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentythree'">
+              <label style="display: inline;"><b>23/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq3'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq3">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq3_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq3_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq3_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq3_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyTwo()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyFour()" [disabled]="form.controls['wq3'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentyfour'">
+              <label style="display: inline;"><b>24/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq4'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq4">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq4_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq4_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq4_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq4_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyThree()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyFive()" [disabled]="form.controls['wq4'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+  
+            <div class="form-group"  *ngSwitchCase="'twentyfive'">
+              <label style="display: inline;"><b>25/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq5'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq5">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq5_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq5_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq5_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq5_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyFour()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentySix()" [disabled]="form.controls['wq5'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentysix'">
+              <label style="display: inline;"><b>26/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq6'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq6">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq6_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq6_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq6_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq6_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyFive()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentySeven()" [disabled]="form.controls['wq6'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentyseven'">
+              <label style="display: inline;"><b>27/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq7'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq7">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq7_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq7_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq7_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq7_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentySix()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyEight()" [disabled]="form.controls['wq7'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentyeight'">
+              <label style="display: inline;"><b>28/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq8'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq8">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq8_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq8_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq8_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq8_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentySeven()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toTwentyNine()" [disabled]="form.controls['wq8'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group"  *ngSwitchCase="'twentynine'">
+              <label style="display: inline;"><b>29/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq9'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq9">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq9_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq9_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq9_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq9_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyEight()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirty()" [disabled]="form.controls['wq9'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+              <div class="form-group"  *ngSwitchCase="'thirty'">
+                <label style="display: inline;"><b>30/{{totalQuestions}}</b>
+                  <div style="display: inline;" *ngIf="form.controls['wq10'].value==''" class="alert">
+                    {{ 'title36' | translate }}
+                  </div>   
+                </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq10">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq10_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq10_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq10_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq10_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toTwentyNine()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyOne()" [disabled]="form.controls['wq10'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+  
+  
+            <div class="form-group" *ngSwitchCase="'thirtyone'">
+              <label style="display: inline;"><b>31/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq11'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq11">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq11_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq11_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq11_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq11_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirty()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyTwo()" [disabled]="form.controls['wq11'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtytwo'">
+              <label style="display: inline;"><b>32/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq12'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq12">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq12_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq12_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq12_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq12_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyOne()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyThree()" [disabled]="form.controls['wq12'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtythree'">
+              <label style="display: inline;"><b>33/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq13'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq13">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq13_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq13_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq13_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq13_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyTwo()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyFour()" [disabled]="form.controls['wq13'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtyfour'">
+              <label style="display: inline;"><b>34/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq14'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq14">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq14_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq14_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq14_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq14_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyThree()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyFive()" [disabled]="form.controls['wq14'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtyfive'">
+              <label style="display: inline;"><b>35/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq15'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq15">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq15_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq15_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq15_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq15_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyFour()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtySix()" [disabled]="form.controls['wq15'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtysix'">
+              <label style="display: inline;"><b>36/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq16'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq16">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq16_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq16_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq16_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq16_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyFive()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtySeven()" [disabled]="form.controls['wq16'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+  
+  
+  
+            <div class="form-group" *ngSwitchCase="'thirtyseven'">
+              <label style="display: inline;"><b>37/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq17'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq17">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq17_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq17_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq17_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq17_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtySix()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyEight()" [disabled]="form.controls['wq17'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtyeight'">
+              <label style="display: inline;"><b>38/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq18'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq18">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq18_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq18_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq18_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq18_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtySeven()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toThirtyNine()" [disabled]="form.controls['wq18'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'thirtynine'">
+              <label style="display: inline;"><b>39/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq19'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq19">
+                      <mat-radio-button class="pp-radio-button"  value="a"  >{{ 'wq19_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b"  >{{ 'wq19_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c"  >{{ 'wq19_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d"  >{{ 'wq19_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyEight()"   mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" (click)="toForty()" [disabled]="form.controls['wq19'].value==''" mat-raised-button class="btn-primary" > >>> </button></td>
+                  </tr>
+                </table>
+            </div>
+            <div class="form-group" *ngSwitchCase="'forty'">
+              <label style="display: inline;"><b>40/{{totalQuestions}}</b>
+                <div style="display: inline;" *ngIf="form.controls['wq20'].value==''" class="alert">
+                  {{ 'title36' | translate }}
+                </div>   
+              </label>
+                <mat-radio-group  color="primary"  class="pp-radio-group" formControlName="wq20">
+                      <mat-radio-button class="pp-radio-button"  value="a" >{{ 'wq20_a' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="b" >{{ 'wq20_b' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="c" >{{ 'wq20_c' | translate }}</mat-radio-button>
+                      <mat-radio-button class="pp-radio-button"  value="d" >{{ 'wq20_d' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <table style="margin-left: auto; margin-right: auto; margin-top: 20px;">
+                  <tr>
+                    <td><button mat-button color="primary" (click)="toThirtyNine()" mat-raised-button class="btn-primary" > <<< </button></td>
+                    <td><button mat-button color="primary" type="submit" [disabled]="!form.valid" class="btn-primary" >{{ 'title54' | translate }}<mat-icon>send</mat-icon></button></td>
+                  </tr>
+                </table>
+            </div>
+  
+              
+           
+  
+        </div>
+        <div>
+          <mat-progress-bar mode="determinate" value="{{percentage}}"></mat-progress-bar>
+        </div>
+        </form> 
+
+          
+    </div>
+  </div>
+  </div>
+  <!-- p>Form value: {{ form.value | json }}</p -->
+  <!-- p>Form status: {{ form.status | json }}</p -->

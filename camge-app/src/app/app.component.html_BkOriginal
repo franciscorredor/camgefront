@@ -1,0 +1,186 @@
+<h1>Conciencia acerca de mi genialidad</h1>
+
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2>Fortalezas</h2>
+  <div class="form-group">
+    <label><b>1.</b></label><label><input type="radio" formControlName="sq1" value="a">Adventurous</label><label><input type="radio" formControlName="sq1" value="b">Adaptable</label>
+                            <label><input type="radio" formControlName="sq1" value="c">Animated</label><label><input type="radio" formControlName="sq1" value="d">Analytical</label>
+  </div>
+  <div class="form-group">
+    <label><b>2.</b></label><label><input type="radio" formControlName="sq2" value="a">Persistent</label><label><input type="radio" formControlName="sq2" value="b">Playful</label>
+                            <label><input type="radio" formControlName="sq2" value="c">Persuasive</label><label><input type="radio" formControlName="sq2" value="d">Peaceful</label>
+  </div>
+  <div class="form-group">
+    <label><b>3.</b></label><label><input type="radio" formControlName="sq3" value="a">Submissive</label><label><input type="radio" formControlName="sq3" value="b">Self-sacrificing</label>
+                            <label><input type="radio" formControlName="sq3" value="c">Sociable</label><label><input type="radio" formControlName="sq3" value="d">Strong-willed</label>
+  </div>
+  <div class="form-group">
+    <label><b>4.</b></label><label><input type="radio" formControlName="sq4" value="a">Considerate</label><label><input type="radio" formControlName="sq4" value="b">Controlled</label>
+                            <label><input type="radio" formControlName="sq4" value="c">Competitive</label><label><input type="radio" formControlName="sq4" value="d">Convincing</label>
+  </div>
+  <div class="form-group">
+    <label><b>5.</b></label><label><input type="radio" formControlName="sq5" value="a">Refreshing</label><label><input type="radio" formControlName="sq5" value="b">Respectful</label>
+                            <label><input type="radio" formControlName="sq5" value="c">Reserved</label><label><input type="radio" formControlName="sq5" value="d">Resourceful</label>
+  </div>
+  <div class="form-group">
+    <label><b>6.</b></label><label><input type="radio" formControlName="sq6" value="a">Satisfied</label><label><input type="radio" formControlName="sq6" value="b">Sensitive</label>
+                            <label><input type="radio" formControlName="sq6" value="c">Self-reliant</label><label><input type="radio" formControlName="sq6" value="d">Spirited</label>
+  </div>
+  <div class="form-group">
+    <label><b>7.</b></label><label><input type="radio" formControlName="sq7" value="a">Planner</label><label><input type="radio" formControlName="sq7" value="b">Patient</label>
+                            <label><input type="radio" formControlName="sq7" value="c">Positive</label><label><input type="radio" formControlName="sq7" value="d">Promoter</label>
+  </div>
+  <div class="form-group">
+    <label><b>8.</b></label><label><input type="radio" formControlName="sq8" value="a">Sure</label><label><input type="radio" formControlName="sq8" value="b">Spontaneous</label>
+                            <label><input type="radio" formControlName="sq8" value="c">Scheduled</label><label><input type="radio" formControlName="sq8" value="d">Shy</label>
+  </div>
+  <div class="form-group">
+    <label><b>9.</b></label><label><input type="radio" formControlName="sq9" value="a">Orderly</label><label><input type="radio" formControlName="sq9" value="b">Obliging</label>
+                            <label><input type="radio" formControlName="sq9" value="c">Outspoken</label><label><input type="radio" formControlName="sq9" value="d">Optimistic</label>
+  </div>
+  <div class="form-group">
+    <label><b>10.</b></label><label><input type="radio" formControlName="sq10" value="a">Friendly</label><label><input type="radio" formControlName="sq10" value="b">Faithful</label>
+                            <label><input type="radio" formControlName="sq10" value="c">Funny</label><label><input type="radio" formControlName="sq10" value="d">Forceful</label>
+  </div>
+  <div class="form-group">
+    <label><b>11.</b></label><label><input type="radio" formControlName="sq11" value="a">Daring</label><label><input type="radio" formControlName="sq11" value="b">Delightful</label>
+                            <label><input type="radio" formControlName="sq11" value="c">Diplomatic</label><label><input type="radio" formControlName="sq11" value="d">Detailed</label>
+  </div>
+  <div class="form-group">
+    <label><b>12.</b></label><label><input type="radio" formControlName="sq12" value="a">Cheerful</label><label><input type="radio" formControlName="sq12" value="b">Consistent</label>
+                            <label><input type="radio" formControlName="sq12" value="c">Cultured</label><label><input type="radio" formControlName="sq12" value="d">Confident</label>
+  </div>
+  <div class="form-group">
+    <label><b>13.</b></label><label><input type="radio" formControlName="sq13" value="a">Idealistic</label><label><input type="radio" formControlName="sq13" value="b">Independent</label>
+                            <label><input type="radio" formControlName="sq13" value="c">Inoffensive</label><label><input type="radio" formControlName="sq13" value="d">Inspiring</label>
+  </div>
+  <div class="form-group">
+    <label><b>14.</b></label><label><input type="radio" formControlName="sq14" value="a">Demonstrative</label><label><input type="radio" formControlName="sq14" value="b">Decisive</label>
+                            <label><input type="radio" formControlName="sq14" value="c">Dry humor</label><label><input type="radio" formControlName="sq14" value="d">Deep</label>
+  </div>
+  <div class="form-group">
+    <label><b>15.</b></label><label><input type="radio" formControlName="sq15" value="a">Mediator</label><label><input type="radio" formControlName="sq15" value="b">Musical</label>
+                            <label><input type="radio" formControlName="sq15" value="c">Mover</label><label><input type="radio" formControlName="sq15" value="d">Mixes easily</label>
+  </div>
+  <div class="form-group">
+    <label><b>16.</b></label><label><input type="radio" formControlName="sq16" value="a">Thoughtful</label><label><input type="radio" formControlName="sq16" value="b">Tenacious</label>
+                            <label><input type="radio" formControlName="sq16" value="c">Talker</label><label><input type="radio" formControlName="sq16" value="d">Tolerant</label>
+  </div>
+  <div class="form-group">
+    <label><b>17.</b></label><label><input type="radio" formControlName="sq17" value="a">Listener</label><label><input type="radio" formControlName="sq17" value="b">Loyal</label>
+                            <label><input type="radio" formControlName="sq17" value="c">Leader</label><label><input type="radio" formControlName="sq17" value="d">Lively</label>
+  </div>
+  <div class="form-group">
+    <label><b>18.</b></label><label><input type="radio" formControlName="sq18" value="a">Contented</label><label><input type="radio" formControlName="sq18" value="b">Chief</label>
+                            <label><input type="radio" formControlName="sq18" value="c">Chartmaker</label><label><input type="radio" formControlName="sq18" value="d">Cute</label>
+  </div>
+  <div class="form-group">
+    <label><b>19.</b></label><label><input type="radio" formControlName="sq19" value="a">Perfectionist</label><label><input type="radio" formControlName="sq19" value="b">Pleasant</label>
+                            <label><input type="radio" formControlName="sq19" value="c">Productive</label><label><input type="radio" formControlName="sq19" value="d">Popular</label>
+  </div>
+  <div class="form-group">
+    <label><b>20.</b></label><label><input type="radio" formControlName="sq20" value="a">Bouncy</label><label><input type="radio" formControlName="sq20" value="b">Bold</label>
+                            <label><input type="radio" formControlName="sq20" value="c">Behaved</label><label><input type="radio" formControlName="sq20" value="d">Balanced</label>
+  </div>
+
+  <h2>Debilidades</h2>
+  <div class="form-group">
+    <label><b>1.</b></label><label><input type="radio" formControlName="wq1" value="a">Blank</label><label><input type="radio" formControlName="wq1" value="b">Bashful</label>
+                            <label><input type="radio" formControlName="wq1" value="c">Brassy</label><label><input type="radio" formControlName="wq1" value="d">Bossy</label>
+  </div>
+  <div class="form-group">
+    <label><b>2.</b></label><label><input type="radio" formControlName="wq2" value="a">Undisciplined</label><label><input type="radio" formControlName="wq2" value="b">Unsympathetic</label>
+                            <label><input type="radio" formControlName="wq2" value="c">Unenthusiastic</label><label><input type="radio" formControlName="wq2" value="d">Unforgiving </label>
+  </div>
+  <div class="form-group">
+    <label><b>3.</b></label><label><input type="radio" formControlName="wq3" value="a">Reticent</label><label><input type="radio" formControlName="wq3" value="b">Resentful</label>
+                            <label><input type="radio" formControlName="wq3" value="c">Resistant</label><label><input type="radio" formControlName="wq3" value="d">Repetitious</label>
+  </div>
+  <div class="form-group">
+    <label><b>4.</b></label><label><input type="radio" formControlName="wq4" value="a">Fussy</label><label><input type="radio" formControlName="wq4" value="b">Fearful</label>
+                            <label><input type="radio" formControlName="wq4" value="c">Forgetful</label><label><input type="radio" formControlName="wq4" value="d">Frank</label>
+  </div>
+  <div class="form-group">
+    <label><b>5.</b></label><label><input type="radio" formControlName="wq5" value="a">Impatient</label><label><input type="radio" formControlName="wq5" value="b">Insecure</label>
+                            <label><input type="radio" formControlName="wq5" value="c">Indecisive</label><label><input type="radio" formControlName="wq5" value="d">Interrupts</label>
+  </div>
+  <div class="form-group">
+    <label><b>6.</b></label><label><input type="radio" formControlName="wq6" value="a">Unpopular</label><label><input type="radio" formControlName="wq6" value="b">Uninvolved</label>
+                            <label><input type="radio" formControlName="wq6" value="c">Umpredictable</label><label><input type="radio" formControlName="wq6" value="d">Unaffectionate</label>
+  </div>
+  <div class="form-group">
+    <label><b>7.</b></label><label><input type="radio" formControlName="wq7" value="a">Headstrong</label><label><input type="radio" formControlName="wq7" value="b">Haphazard</label>
+                            <label><input type="radio" formControlName="wq7" value="c">Hard to please</label><label><input type="radio" formControlName="wq7" value="d">Hesitant</label>
+  </div>
+  <div class="form-group">
+    <label><b>8.</b></label><label><input type="radio" formControlName="wq8" value="a">Plain</label><label><input type="radio" formControlName="wq8" value="b">Pessimistic</label>
+                            <label><input type="radio" formControlName="wq8" value="c">Proud</label><label><input type="radio" formControlName="wq8" value="d">Permissive</label>
+  </div>
+  <div class="form-group">
+    <label><b>9.</b></label><label><input type="radio" formControlName="wq9" value="a">Angered easily</label><label><input type="radio" formControlName="wq9" value="b">Aimless</label>
+                            <label><input type="radio" formControlName="wq9" value="c">Argumentative</label><label><input type="radio" formControlName="wq9" value="d">Alienated</label>
+  </div>
+  <div class="form-group">
+    <label><b>10.</b></label><label><input type="radio" formControlName="wq10" value="a">Naive</label><label><input type="radio" formControlName="wq10" value="b">Negative attitude</label>
+                            <label><input type="radio" formControlName="wq10" value="c">Nervy</label><label><input type="radio" formControlName="wq10" value="d">Nonchalant</label>
+  </div>
+  <div class="form-group">
+    <label><b>11.</b></label><label><input type="radio" formControlName="wq11" value="a">Worrier</label><label><input type="radio" formControlName="wq11" value="b">Withdrawn</label>
+                            <label><input type="radio" formControlName="wq11" value="c">Workaholic</label><label><input type="radio" formControlName="wq11" value="d">Want credit</label>
+  </div>
+  <div class="form-group">
+    <label><b>12.</b></label><label><input type="radio" formControlName="wq12" value="a">Too sensitive</label><label><input type="radio" formControlName="wq12" value="b">Tactless</label>
+                            <label><input type="radio" formControlName="wq12" value="c">Timid</label><label><input type="radio" formControlName="wq12" value="d">Talkative</label>
+  </div>
+  <div class="form-group">
+    <label><b>13.</b></label><label><input type="radio" formControlName="wq13" value="a">Doubtful</label><label><input type="radio" formControlName="wq13" value="b">Disorganized</label>
+                            <label><input type="radio" formControlName="wq13" value="c">Domineering</label><label><input type="radio" formControlName="wq13" value="d">Depressed</label>
+  </div>
+  <div class="form-group">
+    <label><b>14.</b></label><label><input type="radio" formControlName="wq14" value="a">Inconsistent</label><label><input type="radio" formControlName="wq14" value="b">Introvert</label>
+                            <label><input type="radio" formControlName="wq14" value="c">Intolerant</label><label><input type="radio" formControlName="wq14" value="d">Indifferent</label>
+  </div>
+  <div class="form-group">
+    <label><b>15.</b></label><label><input type="radio" formControlName="wq15" value="a">Messy</label><label><input type="radio" formControlName="wq15" value="b">Moody</label>
+                            <label><input type="radio" formControlName="wq15" value="c">Mumbles</label><label><input type="radio" formControlName="wq15" value="d">Manipulative</label>
+  </div>
+  <div class="form-group">
+    <label><b>16.</b></label><label><input type="radio" formControlName="wq16" value="a">Slow</label><label><input type="radio" formControlName="wq16" value="b">Stubborn</label>
+                            <label><input type="radio" formControlName="wq16" value="c">Show-off</label><label><input type="radio" formControlName="wq16" value="d">Skeptical</label>
+  </div>
+  <div class="form-group">
+    <label><b>17.</b></label><label><input type="radio" formControlName="wq17" value="a">Loner</label><label><input type="radio" formControlName="wq17" value="b">Lord over others</label>
+                            <label><input type="radio" formControlName="wq17" value="c">Lazy</label><label><input type="radio" formControlName="wq17" value="d">Loud</label>
+  </div>
+  <div class="form-group">
+    <label><b>18.</b></label><label><input type="radio" formControlName="wq18" value="a">Sluggish</label><label><input type="radio" formControlName="wq18" value="b">Suspicious</label>
+                            <label><input type="radio" formControlName="wq18" value="c">Short-temperes</label><label><input type="radio" formControlName="wq18" value="d">Scatterbrained</label>
+  </div>
+  <div class="form-group">
+    <label><b>19.</b></label><label><input type="radio" formControlName="wq19" value="a">Revengeful</label><label><input type="radio" formControlName="wq19" value="b">Restless</label>
+                            <label><input type="radio" formControlName="wq19" value="c">Reluctant</label><label><input type="radio" formControlName="wq19" value="d">Rash</label>
+  </div>
+  <div class="form-group">
+    <label><b>20.</b></label><label><input type="radio" formControlName="wq20" value="a">Compromising</label><label><input type="radio" formControlName="wq20" value="b">Critical</label>
+                            <label><input type="radio" formControlName="wq20" value="c">Crafty</label><label><input type="radio" formControlName="wq20" value="d">Changeable</label>
+  </div>
+
+
+
+  <div class="form-group">
+  <label>
+    First Name:
+    <input type="text" formControlName="firstname" class="form-control" >
+  </label>
+  </div>
+  <div class="form-group">
+  <label>
+    Last Name:
+    <input type="text" formControlName="lastname" class="form-control">
+  </label>
+  </div>
+  <br>
+  <div><button type="submit" [disabled]="!form.valid" class="btn btn-primary" >Submit</button></div>
+  <div><button type="reset" class="btn btn-secondary">Reset</button></div>
+</form>
